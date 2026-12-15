@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Practice – B2/C1</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#dbe3ee;--bg:#f4f7fb;--card:#fff;--blue:#2457c5;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:900px;margin:28px auto;padding:0 16px 40px}.hero{background:linear-gradient(135deg,#183b78,#3476c8);color:white;padding:28px;border-radius:20px;margin-bottom:20px}
+.hero h1{margin:8px 0;font-size:clamp(24px,4vw,34px)}.hero p{margin:4px 0;color:#e8f0ff}.tag{display:inline-block;background:#ffffff24;border:1px solid #ffffff55;padding:4px 10px;border-radius:30px;font-size:12px;font-weight:700}
+.panel,.question{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #19345a08}
+.progressrow{display:flex;justify-content:space-between;gap:10px;font-weight:700}.track{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:#20a365;transition:width .2s}
+h2{font-size:21px;margin:26px 0 4px}.sub{color:var(--muted);margin:0 0 12px;font-size:14px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.qnum{font-weight:800;color:var(--blue)}.type{font-size:11px;color:#475569;background:#eef2f8;padding:3px 8px;border-radius:20px}
+.prompt{margin:8px 0}.base{font-size:13px;color:var(--muted);margin:5px 0 10px}
+input{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457c51a}
+.feedback{margin-top:9px;font-size:14px;font-weight:700}.correct{color:var(--green)}.wrong{color:var(--red)}.answer{margin-top:7px;background:#f0f7f2;padding:9px 11px;border-radius:8px;color:#17663c;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}button{border:0;border-radius:10px;padding:12px 17px;font:700 15px system-ui;cursor:pointer;background:var(--blue);color:white}button.secondary{background:#e9eef7;color:#24344d}button:hover{filter:brightness(.96)}
+.result{display:none}.result.show{display:block}.score{font-size:32px;font-weight:850;color:var(--blue);margin:0}.hint{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:560px){main{margin:12px auto}.hero{padding:22px}.panel,.question{padding:14px}.qhead{align-items:flex-start}}
+@media print{body{background:white}.hero{background:#eee;color:#111}.hero p{color:#333}button,.actions{display:none}.panel,.question{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <span class="tag">INTERACTIVE EXERCISE · 20 QUESTIONS</span>
+  <h1>ENGLISH GRAMMAR PRACTICE</h1>
+  <p><strong>Urbanisation · Green Living · The World of Work</strong></p>
+  <p>B2–C1 | Word Formation & Verb Tenses</p>
+</header>
+<section class="panel">
+  <div class="progressrow"><span>Your progress</span><span id="progressText">0/20 answered</span></div>
+  <div class="track"><div class="fill" id="progressFill"></div></div>
+  <p class="hint">Enter your answers in English. In Part 2, enter both verb forms in the correct order, separated by “/”.</p>
+</section>
+<div id="quiz"></div>
+<section class="panel result" id="result" aria-live="polite">
+  <p class="score" id="score">0/20</p><strong id="remark">Your result</strong>
+  <p id="breakdown"></p>
+</section>
+<div class="actions">
+  <button onclick="submitQuiz()">SUBMIT & CHECK ANSWERS</button>
+  <button class="secondary" onclick="toggleKeys()" id="keyButton">Show all correct answers</button>
+  <button class="secondary" onclick="resetQuiz()">RESET & TRY AGAIN</button>
+</div>
+<footer>English Grammar Practice · Interactive self-study activity</footer>
+</main>
+<script>
+const sections = [
+{title:"PART 1 – WORD FORMATION",sub:"Questions 41–45 · Two sets",items:[
+{n:41,p:"The rapid __________ of rural areas has prompted millions of young workers to relocate to major economic hubs.",base:"URBAN",a:["urbanisation","urbanization"]},
+{n:42,p:"By installing energy-efficient appliances, households can __________ reduce their monthly carbon footprint.",base:"SIGNIFICANT",a:["significantly"]},
+{n:43,p:"Vocational academies aim to __________ students with practical digital skills required by modern employers.",base:"EQUIP",a:["equip"]},
+{n:44,p:"Overpopulation in megacities often leads to severe housing shortages and the __________ of basic sanitation facilities.",base:"EXHAUST",a:["exhaustion"]},
+{n:45,p:"Applicants who remain __________ under high-pressure deadlines stand a much stronger chance of securing managerial roles.",base:"DECIDE",a:["decisive"]},
+{n:41,p:"Rapid urban expansion without adequate public infrastructure often results in severe traffic congestion and environmental __________.",base:"DEGRADE",a:["degradation"]},
+{n:42,p:"To combat plastic pollution effectively, consumers should adopt __________ responsible habits such as carrying reusable containers.",base:"ENVIRONMENT",a:["environmentally"]},
+{n:43,p:"Many progressive corporations now __________ flexible working hours to boost employee morale and work-life balance.",base:"SUBSIDY",a:["subsidise","subsidize"]},
+{n:44,p:"The __________ of smart sensors across metropolitan grids has significantly optimized energy distribution and waste collection.",base:"INTEGRATE",a:["integration"]},
+{n:45,p:"Candidates demonstrating exceptional __________ in cross-cultural communication are highly prized by international employers.",base:"COMPETENT",a:["competence","competency"]}
+]},
+{title:"PART 2 – VERB TENSES",sub:"Questions 46–50 · Two sets",items:[
+{n:46,p:"At 10 a.m. yesterday morning, while the sustainability team (audit) __________ factory emissions, technicians (calibrate) __________ the new solar inverters.",base:"AUDIT – CALIBRATE",a:["were auditing / were calibrating"]},
+{n:47,p:"The startup (already / secure) __________ venture capital funding before its flagship AI application (launch) __________ globally last autumn.",base:"ALREADY / SECURE – LAUNCH",a:["had already secured / launched"]},
+{n:48,p:"Municipal authorities (expand) __________ dedicated bicycle lanes by over fifty kilometers since the green mobility initiative (commence) __________ in 2023.",base:"EXPAND – COMMENCE",a:["have expanded / commenced"]},
+{n:49,p:"As soon as the board of directors (approve) __________ the revised hybrid-work policy next week, department heads (notify) __________ their respective teams.",base:"APPROVE – NOTIFY",a:["approves / will notify"]},
+{n:50,p:"Ms. Lin typically (conduct) __________ candidate interviews at the downtown headquarters, but today she (evaluate) __________ applicants via a virtual conference platform.",base:"CONDUCT – EVALUATE",a:["conducts / is evaluating"]},
+{n:46,p:"At 8 p.m. yesterday evening, while urban planners (review) __________ the zoning blueprint, engineers (conduct) __________ soil stability tests at the construction site.",base:"REVIEW – CONDUCT",a:["were reviewing / were conducting"]},
+{n:47,p:"The municipal council (already / allocate) __________ substantial funding for green parks before the new environmental directive (take) __________ effect last month.",base:"ALREADY / ALLOCATE – TAKE",a:["had already allocated / took"]},
+{n:48,p:"Our logistics department (achieve) __________ a forty percent reduction in carbon emissions since the company (adopt) __________ electric delivery vans in 2024.",base:"ACHIEVE – ADOPT",a:["has achieved / adopted"]},
+{n:49,p:"As soon as the human resources committee (finalize) __________ the shortlist tomorrow morning, the coordinator (dispatch) __________ interview invitations to all qualified applicants.",base:"FINALIZE – DISPATCH",a:["finalizes / will dispatch"]},
+{n:50,p:"Dr. Aris usually (supervise) __________ clinical trials from his downtown laboratory, but today he (deliver) __________ a keynote address at the sustainability summit.",base:"SUPERVISE – DELIVER",a:["supervises / is delivering"]}
+]}
+];
+const quiz=document.getElementById('quiz');let flat=[];
+sections.forEach((s,si)=>{
+ const h=document.createElement('h2');h.textContent=s.title;quiz.appendChild(h);
+ const sub=document.createElement('p');sub.className='sub';sub.textContent=s.sub;quiz.appendChild(sub);
+ s.items.forEach((q,j)=>{
+  const idx=flat.length;flat.push(q);
+  const card=document.createElement('section');card.className='question';
+  card.innerHTML=`<div class="qhead"><span class="qnum">Question ${q.n} · Set ${si+1}</span><span class="type">${si===0?'Word Formation':'Verb Tenses'}</span></div><div class="prompt">${q.p}</div><div class="base">WORD(S) GIVEN: ${q.base}</div><input id="a${idx}" type="text" autocomplete="off" aria-label="Answer for question ${q.n}, set ${si+1}" placeholder="${si===0?'Type your answer here…':'Enter both verb forms, separated by /'}"><div class="feedback" id="f${idx}"></div><div class="answer" id="k${idx}" hidden>Correct answer: <strong>${q.a[0]}</strong></div>`;
+  quiz.appendChild(card);
+ });
+});
+function clean(s){return s.toLowerCase().trim().replace(/[.,;]/g,'').replace(/\s+/g,' ')}
+function isCorrect(q,v){return q.a.some(a=>clean(a)===clean(v))}
+function updateProgress(){
+ const count=flat.filter((q,i)=>document.getElementById('a'+i).value.trim()).length;
+ document.getElementById('progressText').textContent=count+'/20 answered';
+ document.getElementById('progressFill').style.width=(count/20*100)+'%';
+}
+flat.forEach((q,i)=>document.getElementById('a'+i).addEventListener('input',()=>{document.getElementById('f'+i).textContent='';document.getElementById('f'+i).className='feedback';document.getElementById('result').classList.remove('show');updateProgress()}));
+function submitQuiz(){
+ let score=0;
+ flat.forEach((q,i)=>{
+  const v=document.getElementById('a'+i).value;const f=document.getElementById('f'+i);
+  if(isCorrect(q,v)){score++;f.textContent='✓ Correct!';f.className='feedback correct'}
+  else{f.textContent=v.trim()?'✗ Incorrect or incomplete.':'— Not answered.';f.className='feedback wrong'}
+ });
+ document.getElementById('score').textContent=score+'/20';
+ document.getElementById('remark').textContent=score>=18?'Excellent! Outstanding performance.':score>=16?'Very good! Keep up the good work.':score>=10?'Good effort! Review your mistakes.':'Keep practising. Review the grammar and word forms.';
+ document.getElementById('breakdown').textContent='Correct: '+score+' · Incorrect or unanswered: '+(20-score);
+ document.getElementById('result').classList.add('show');
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+let keysVisible=false;
+function toggleKeys(){keysVisible=!keysVisible;flat.forEach((q,i)=>document.getElementById('k'+i).hidden=!keysVisible);document.getElementById('keyButton').textContent=keysVisible?'Hide all correct answers':'Show all correct answers'}
+function resetQuiz(){
+ flat.forEach((q,i)=>{document.getElementById('a'+i).value='';document.getElementById('f'+i).textContent='';document.getElementById('f'+i).className='feedback';document.getElementById('k'+i).hidden=true});
+ keysVisible=false;document.getElementById('keyButton').textContent='Show all correct answers';document.getElementById('result').classList.remove('show');updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C1 Advanced Grammar Practice – 50 Questions</title>
+<style>
+:root{--navy:#172554;--blue:#2457c5;--ink:#172033;--muted:#64748b;--line:#dbe3ee;--bg:#f3f6fb;--green:#16834a;--red:#bd3434}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:940px;margin:24px auto;padding:0 16px 48px}.hero{padding:30px;border-radius:20px;color:#fff;background:linear-gradient(130deg,#142653,#285fbd);box-shadow:0 10px 30px #14265320}
+.pill{display:inline-block;border:1px solid #ffffff70;background:#ffffff1c;padding:4px 11px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.05em}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:12px 0 8px}.hero p{margin:4px 0;color:#e7efff}
+.panel,.question{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #19345a08}
+.progressline{display:flex;justify-content:space-between;gap:10px;font-weight:750}.track{height:9px;border-radius:20px;background:#e8edf5;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:#1c9a60;transition:width .2s}
+h2{font-size:22px;margin:27px 0 3px;color:var(--navy)}.section-note{color:var(--muted);font-size:14px;margin:0 0 12px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.qnum{font-weight:850;color:var(--blue)}.tag{font-size:11px;background:#edf2fb;color:#40516d;padding:4px 9px;border-radius:30px;font-weight:750}
+.prompt{margin:8px 0}.base{font-size:13px;color:var(--muted);margin:6px 0 10px;font-weight:700;letter-spacing:.02em}
+input{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457c51a}
+.feedback{font-size:14px;font-weight:750;margin-top:9px}.correct{color:var(--green)}.wrong{color:var(--red)}.key{background:#eff8f1;color:#17663c;padding:9px 11px;border-radius:8px;margin-top:8px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}button{border:0;border-radius:10px;padding:12px 17px;font:750 15px system-ui;cursor:pointer;background:var(--blue);color:#fff}button.secondary{background:#e8edf6;color:#263650}button:hover{filter:brightness(.96)}
+.result{display:none}.result.show{display:block}.score{font-size:34px;font-weight:900;color:var(--blue);margin:0}.muted{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:560px){main{margin:12px auto}.hero{padding:22px}.panel,.question{padding:14px}.qhead{align-items:flex-start}}
+@media print{body{background:#fff}.hero{background:#eee;color:#111}.hero p{color:#333}button,.actions{display:none}.panel,.question{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<span class="pill">C1 ADVANCED · 50 QUESTIONS</span>
+<h1>ENGLISH GRAMMAR & VOCABULARY CHALLENGE</h1>
+<p><strong>Academic English · Society · Sustainability · Business</strong></p>
+<p>Part 1: Word Formation (30 questions) · Part 2: Verb Tenses & Structures (20 questions)</p>
+</header>
+<section class="panel">
+<div class="progressline"><span>Your progress</span><span id="progressText">0/50 answered</span></div>
+<div class="track"><div class="fill" id="progressFill"></div></div>
+<p class="muted">Type your answer in each box. For multi-word verb forms, enter the complete form. Capitalisation is ignored. Submit to receive your score and feedback.</p>
+</section>
+<div id="quiz"></div>
+<section class="panel result" id="result" aria-live="polite">
+<p class="score" id="score">0/50</p><strong id="remark"></strong>
+<p id="breakdown"></p>
+</section>
+<div class="actions">
+<button onclick="submitQuiz()">SUBMIT & CHECK ANSWERS</button>
+<button class="secondary" id="keyButton" onclick="toggleKeys()">SHOW ALL CORRECT ANSWERS</button>
+<button class="secondary" onclick="resetQuiz()">RESET & TRY AGAIN</button>
+</div>
+<footer>C1 Advanced Practice · Independent interactive HTML activity</footer>
+</main>
+<script>
+const DATA = {"word": [["The government’s failure to address regional disparities has contributed to the persistent __________ of economic opportunities. (EQUAL)", "inequality"], ["The committee questioned the __________ of the data because several figures had been selectively omitted. (RELIABLE)", "reliability"], ["A genuinely __________ approach to urban planning must reconcile economic growth with environmental protection. (SUSTAIN)", "sustainable"], ["The proposed reforms are intended to improve the __________ of public services in remote communities. (ACCESS)", "accessibility"], ["Her analysis was both perceptive and __________, drawing on evidence from several independent studies. (COMPREHEND)", "comprehensive"], ["The widespread __________ of automated systems has transformed recruitment and performance assessment. (IMPLEMENT)", "implementation"], ["The minister’s statement was deliberately __________, leaving considerable room for interpretation. (AMBIGUITY)", "ambiguous"], ["Employees are expected to demonstrate __________ when handling confidential information. (DISCREET)", "discretion"], ["The initiative seeks to raise public __________ of the long-term consequences of food waste. (CONSCIOUS)", "consciousness"], ["The company’s rapid expansion proved financially __________ because operating costs had been underestimated. (SUSTAIN)", "unsustainable"], ["Researchers must distinguish between correlation and __________ before drawing causal conclusions. (CAUSAL)", "causation"], ["The new regulations place greater __________ on manufacturers to disclose the environmental impact of their products. (OBLIGE)", "obligations"], ["The negotiators reached a __________ agreement after several rounds of difficult discussions. (MUTUAL)", "mutually"], ["The __________ of the old transport network has reduced journey times and improved connectivity. (MODERN)", "modernisation|modernization"], ["Her argument was weakened by a number of __________ assumptions that had not been empirically tested. (SUBSTANTIATE)", "unsubstantiated"], ["The organisation is committed to promoting gender __________ in senior management positions. (EQUAL)", "equality"], ["The policy has been criticised for its __________ effects on low-income households. (PROPORTION)", "disproportionate"], ["A lack of financial __________ can prevent small enterprises from investing in innovative technologies. (STABLE)", "stability"], ["The report provides a __________ assessment of the risks associated with large-scale data collection. (NUANCE)", "nuanced"], ["Public trust may be seriously __________ if institutions fail to communicate transparently. (UNDERMINE)", "undermined"], ["The board insisted that all proposals be evaluated __________, without favouring established suppliers. (OBJECT)", "objectively"], ["The __________ of renewable energy sources remains a priority for countries seeking to reduce emissions. (DIVERSIFY)", "diversification"], ["The speaker challenged the widespread __________ that technological progress automatically benefits everyone. (ASSUME)", "assumption"], ["The charity has developed an __________ programme for learners with different educational needs. (INCLUDE)", "inclusive"], ["The findings were __________ with earlier research, although the sample size was considerably larger. (CONSIST)", "consistent"], ["The unexpected policy reversal created considerable __________ among international investors. (CERTAIN)", "uncertainty"], ["The report was criticised for presenting an overly __________ picture of the labour market. (OPTIMISM)", "optimistic"], ["The success of the scheme depends on the active __________ of local residents. (PARTICIPATE)", "participation"], ["The company introduced stricter procedures to prevent the __________ disclosure of customer information. (AUTHORISE)", "unauthorised|unauthorized"], ["The proposal is economically attractive but may be politically __________ in the current climate. (FEASIBILITY)", "infeasible"]], "tense": [["By the time the independent auditors arrive next Monday, the finance team __________ the revised accounts for more than three weeks. (EXAMINE)", "will have been examining"], ["Rarely __________ such a comprehensive account of the crisis before the parliamentary inquiry was published. (THE PUBLIC / SEE)", "had the public seen"], ["The researchers __________ the long-term effects of air pollution since the monitoring programme was launched in 2019. (INVESTIGATE)", "have been investigating"], ["When the merger was announced, neither company __________ the extent of the regulatory obstacles ahead. (ANTICIPATE)", "had anticipated"], ["If the council __________ the proposal last year, the city would not be facing the current transport bottleneck. (APPROVE)", "had approved"], ["The director insisted that every applicant __________ an independently verified portfolio. (SUBMIT)", "submit"], ["No sooner __________ the new guidelines __________ than several professional bodies raised concerns. (THE GOVERNMENT / ISSUE)", "had the government issued"], ["At this time tomorrow, delegates __________ the final session on sustainable finance. (ATTEND)", "will be attending"], ["The software __________ correctly ever since the latest security patch was installed. (NOT / FUNCTION)", "has not been functioning|hasn't been functioning"], ["By 2035, many coastal communities __________ extensive adaptation measures to protect critical infrastructure. (INTRODUCE)", "will have introduced"], ["The spokesperson said that the company __________ an internal investigation and would publish its findings in due course. (CONDUCT)", "was conducting"], ["It is high time policymakers __________ decisive action to address the housing shortage. (TAKE)", "took"], ["The consultant __________ the contract only after all the financial implications had been explained. (SIGN)", "signed"], ["While the legal team __________ the revised agreement, the negotiators were preparing an alternative proposal. (SCRUTINISE)", "was scrutinising|was scrutinizing"], ["Had the warning signs __________ earlier, the disruption could have been substantially reduced. (RECOGNISE)", "been recognised|been recognized"], ["The chairperson __________ the meeting until all members had received the updated briefing. (NOT / BEGIN)", "did not begin|didn't begin"], ["Since the factory __________ to a circular production model, its volume of industrial waste has fallen considerably. (SWITCH)", "switched"], ["The chief economist predicts that inflation __________ gradually over the next two quarters, provided supply chains remain stable. (EASE)", "will ease"], ["The witness denied __________ the confidential documents to the press. (LEAK)", "having leaked|leaking"], ["If current trends continue, the number of employees working remotely __________ significantly by the end of the decade. (INCREASE)", "will have increased"]]};
+const groups=[
+{title:"PART 1 – WORD FORMATION",note:"Questions 1–30 · Use the word in brackets to form a word that fits the gap.",items:DATA.word,kind:"Word Formation"},
+{title:"PART 2 – VERB TENSES & STRUCTURES",note:"Questions 31–50 · Complete each sentence with the correct verb form. Pay attention to tense, aspect, inversion and the subjunctive.",items:DATA.tense,kind:"Verb Tenses"}
+];
+const quiz=document.getElementById('quiz');let questions=[];
+groups.forEach((g,gi)=>{
+ const h=document.createElement('h2');h.textContent=g.title;quiz.appendChild(h);
+ const note=document.createElement('p');note.className='section-note';note.textContent=g.note;quiz.appendChild(note);
+ g.items.forEach((q,j)=>{
+  const idx=questions.length;questions.push({...q,kind:g.kind});
+  const card=document.createElement('section');card.className='question';
+  const number=gi===0?j+1:j+31;
+  card.innerHTML=`<div class="qhead"><span class="qnum">Question ${number}</span><span class="tag">${g.kind}</span></div><div class="prompt">${q[0]}</div><div class="base">WORD(S) GIVEN: ${q[1]}</div><input id="a${idx}" type="text" autocomplete="off" aria-label="Answer for question ${number}" placeholder="Type your answer here…"><div class="feedback" id="f${idx}"></div><div class="key" id="k${idx}" hidden>Correct answer: <strong>${q[2].split('|')[0]}</strong></div>`;
+  quiz.appendChild(card);
+ });
+});
+function norm(s){return s.toLowerCase().trim().replace(/[.,;]/g,'').replace(/\s+/g,' ')}
+function ok(q,v){return q[2].split('|').some(a=>norm(a)===norm(v))}
+function updateProgress(){const n=questions.filter((q,i)=>document.getElementById('a'+i).value.trim()).length;document.getElementById('progressText').textContent=n+'/50 answered';document.getElementById('progressFill').style.width=(n/50*100)+'%'}
+questions.forEach((q,i)=>document.getElementById('a'+i).addEventListener('input',()=>{document.getElementById('f'+i).textContent='';document.getElementById('f'+i).className='feedback';document.getElementById('result').classList.remove('show');updateProgress()}));
+function submitQuiz(){let score=0;questions.forEach((q,i)=>{const v=document.getElementById('a'+i).value,f=document.getElementById('f'+i);if(ok(q,v)){score++;f.textContent='✓ Correct';f.className='feedback correct'}else{f.textContent=v.trim()?'✗ Incorrect or incomplete':'— Not answered';f.className='feedback wrong'}});document.getElementById('score').textContent=score+'/50';document.getElementById('remark').textContent=score>=45?'Outstanding – excellent command of C1-level grammar and vocabulary.':score>=40?'Excellent – you are demonstrating strong C1 proficiency.':score>=35?'Very good – review the few areas that caused difficulty.':score>=25?'Good effort – consolidate word formation and tense selection.':'Keep practising – revisit the relevant vocabulary and grammar structures.';document.getElementById('breakdown').textContent='Correct: '+score+' · Incorrect or unanswered: '+(50-score)+' · Percentage: '+Math.round(score/50*100)+'%';document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'})}
+let keys=false;function toggleKeys(){keys=!keys;questions.forEach((q,i)=>document.getElementById('k'+i).hidden=!keys);document.getElementById('keyButton').textContent=keys?'HIDE ALL CORRECT ANSWERS':'SHOW ALL CORRECT ANSWERS'}
+function resetQuiz(){questions.forEach((q,i)=>{document.getElementById('a'+i).value='';document.getElementById('f'+i).textContent='';document.getElementById('f'+i).className='feedback';document.getElementById('k'+i).hidden=true});keys=false;document.getElementById('keyButton').textContent='SHOW ALL CORRECT ANSWERS';document.getElementById('result').classList.remove('show');updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
+</script>
+</body>
+</html>
