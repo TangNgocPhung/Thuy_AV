@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Tiếng Anh - 90 Câu Tương Tác</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+            },
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#0d9488',
+              600: '#0f766e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .option-btn {
+      transition: all 0.18s ease-in-out;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Custom scrollbar for clean look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-sky-50/70 via-slate-50 to-slate-100">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-sky-200 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+              Ôn Tập Tiếng Anh - 90 Câu Tương Tác
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              70 Trắc nghiệm &bull; 20 Tự luận viết lại câu &bull; Tự động lưu tiến độ
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Stats Bar -->
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 text-slate-700" title="Thời gian làm bài">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display">00:00</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Đúng: <span id="stat-correct" class="font-bold">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Sai: <span id="stat-wrong" class="font-bold">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200/70">
+            Điểm: <span id="stat-score" class="font-bold">0/90</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mt-3">
+        <div class="flex justify-between text-xs text-slate-500 mb-1">
+          <span>Tiến độ hoàn thành</span>
+          <span id="progress-text" class="font-semibold text-sky-700">0% (0/90 câu)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div
+            id="progress-bar"
+            class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button
+            id="tab-mcq"
+            onclick="switchTab('mcq')"
+            class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-sky-700 shadow-sm"
+          >
+            Phần I: Trắc nghiệm (70)
+          </button>
+          <button
+            id="tab-rewrite"
+            onclick="switchTab('rewrite')"
+            class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
+          >
+            Phần II: Viết lại câu (20)
+          </button>
+          <button
+            id="tab-summary"
+            onclick="switchTab('summary')"
+            class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
+          >
+            Tổng kết / Kết quả
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            onclick="shuffleCurrentQuestions()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-sky-50 hover:border-sky-300 hover:text-sky-700 transition-colors"
+            title="Trộn thứ tự câu hỏi trong chế độ hiện tại"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Trộn câu hỏi
+          </button>
+          <button
+            onclick="openResetModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors"
+            title="Xóa toàn bộ kết quả và làm lại từ đầu"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Làm lại
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- SECTION 1: MCQ -->
+    <section id="section-mcq" class="space-y-5 fade-in">
+      <!-- Filter / Group Selector -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <h2 class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+            Chọn nhóm câu hỏi để ôn tập:
+          </h2>
+          <span id="mcq-filter-count" class="text-xs font-medium text-slate-500"></span>
+        </div>
+        <div id="mcq-group-buttons" class="flex flex-wrap gap-2">
+          <!-- Buttons generated dynamically -->
+        </div>
+      </div>
+
+      <!-- MCQ Cards Container -->
+      <div id="mcq-list" class="space-y-4"></div>
+    </section>
+
+    <!-- SECTION 2: REWRITE -->
+    <section id="section-rewrite" class="hidden space-y-5 fade-in">
+      <div class="bg-gradient-to-r from-sky-50 to-teal-50 rounded-2xl p-4 sm:p-5 border border-sky-200/70">
+        <h2 class="text-base font-bold text-sky-900 mb-1">
+          Hướng dẫn Phần II: Viết lại câu (Câu 71 – 90)
+        </h2>
+        <p class="text-sm text-sky-800/90 leading-relaxed">
+          Gõ câu trả lời của bạn vào ô trống rồi nhấn <strong>Kiểm tra</strong>. Hệ thống tự động bỏ qua sự khác biệt nhỏ về khoảng trắng thừa, viết hoa/thường và dấu chấm cuối câu để chấm linh hoạt. Bạn có thể nhấn <strong>Gợi ý</strong> nếu quên cấu trúc ngữ pháp.
+        </p>
+      </div>
+
+      <!-- Rewrite Cards Container -->
+      <div id="rewrite-list" class="space-y-4"></div>
+    </section>
+
+    <!-- SECTION 3: SUMMARY -->
+    <section id="section-summary" class="hidden space-y-6 fade-in">
+      <!-- Overview Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Hoàn thành</p>
+          <p id="sum-completion" class="mt-2 text-2xl sm:text-3xl font-extrabold text-sky-600">0%</p>
+          <p id="sum-completion-sub" class="text-xs text-slate-500 mt-1">0 / 90 câu</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Số câu đúng</p>
+          <p id="sum-correct" class="mt-2 text-2xl sm:text-3xl font-extrabold text-emerald-600">0</p>
+          <p id="sum-accuracy" class="text-xs text-slate-500 mt-1">Tỷ lệ đúng: 0%</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Số câu sai</p>
+          <p id="sum-wrong" class="mt-2 text-2xl sm:text-3xl font-extrabold text-rose-600">0</p>
+          <p class="text-xs text-slate-500 mt-1">Cần ôn tập lại</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Thời gian</p>
+          <p id="sum-time" class="mt-2 text-2xl sm:text-3xl font-extrabold text-teal-600">00:00</p>
+          <p class="text-xs text-slate-500 mt-1">Tổng thời gian làm bài</p>
+        </div>
+      </div>
+
+      <!-- Wrong Questions Review -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Danh sách câu làm sai</h2>
+            <p class="text-sm text-slate-500">Xem lại giải thích hoặc luyện tập lại các câu bạn chưa làm đúng</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              id="btn-retry-wrong-mcq"
+              onclick="retryWrongMCQ()"
+              class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-600 text-white hover:bg-sky-700 transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Làm lại câu Trắc nghiệm sai
+            </button>
+          </div>
+        </div>
+        <div id="wrong-review-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Làm lại từ đầu?</h3>
+      <p class="text-sm text-slate-600 mb-6">
+        Toàn bộ đáp án đã chọn, câu tự luận đã nhập, điểm số và thời gian làm bài sẽ bị xóa khỏi bộ nhớ trình duyệt.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button
+          onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+        >
+          Hủy
+        </button>
+        <button
+          onclick="confirmReset()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition-colors"
+        >
+          Xóa & Làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg fade-in"></div>
+
+  <footer class="py-5 text-center text-xs text-slate-400">
+    Ứng dụng ôn tập tiếng Anh tương tác &bull; Đầy đủ 90 câu hỏi &bull; Dữ liệu lưu tự động trên trình duyệt
+  </footer>
+
+  <script>
+    // =========================================================================
+    // FULL DATASET: 70 MCQ + 20 REWRITE = 90 QUESTIONS
+    // =========================================================================
+    const MCQ_DATA = [
+      { id: 1, q: 'Experts say that ______ is the key to the future of urban life.', options: { A: 'sustain', B: 'sustainable', C: 'sustainability', D: 'sustainably' }, ans: 'C', exp: 'Sau "that" cần một danh từ làm chủ ngữ -> sustainability (sự bền vững).' },
+      { id: 2, q: 'Future cities will be ______ advanced, using artificial intelligence to manage traffic.', options: { A: 'technologically', B: 'technology', C: 'technological', D: 'technologies' }, ans: 'A', exp: 'Trước tính từ "advanced" cần trạng từ -> technologically.' },
+      { id: 3, q: 'The city plans to ______ its public transport system by building a new metro line.', options: { A: 'modern', B: 'modernise', C: 'modernisation', D: 'modernly' }, ans: 'B', exp: 'Sau "plans to" cần động từ nguyên mẫu -> modernise (hiện đại hóa).' },
+      { id: 4, q: 'The rapid growth of ______ in urban areas has put pressure on housing and services.', options: { A: 'number', B: 'crowd', C: 'people', D: 'population' }, ans: 'D', exp: 'Cụm "the rapid growth of population" (sự gia tăng dân số nhanh chóng).' },
+      { id: 5, q: 'Electric buses are more ______ than petrol buses because they produce no exhaust fumes.', options: { A: 'eco-friendly', B: 'polluted', C: 'crowded', D: 'outdated' }, ans: 'A', exp: 'Vì không tạo khí thải nên xe buýt điện thân thiện với môi trường hơn -> eco-friendly.' },
+      { id: 6, q: 'The government has ______ a new scheme to reduce traffic jams in the city centre.', options: { A: 'set off', B: 'set in', C: 'set up', D: 'set down' }, ans: 'C', exp: 'Cụm động từ "set up" = thiết lập, thành lập (một kế hoạch/chương trình).' },
+      { id: 7, q: 'The city ______ serious traffic problems every rush hour.', options: { A: 'meets', B: 'faces', C: 'reaches', D: 'holds' }, ans: 'B', exp: 'Collocation "face serious problems" = đối mặt với những vấn đề nghiêm trọng.' },
+      { id: 8, q: 'Public transport is ______ used here, so the roads are less crowded.', options: { A: 'hardly', B: 'nearly', C: 'closely', D: 'widely' }, ans: 'D', exp: '"widely used" = được sử dụng rộng rãi.' },
+      { id: 9, q: 'Rising sea levels may ______ serious flooding in coastal areas.', options: { A: 'bring about', B: 'bring up', C: 'bring down', D: 'bring in' }, ans: 'A', exp: '"bring about" = gây ra, dẫn đến.' },
+      { id: 10, q: 'I ______ that living in a smart city is more convenient than living in a village.', options: { A: 'am believing', B: 'believe', C: 'was believing', D: 'have been believing' }, ans: 'B', exp: '"believe" là động từ trạng thái (stative verb), không chia thì tiếp diễn.' },
+      { id: 11, q: 'We should avoid ______ plastic bags to protect the environment.', options: { A: 'to use', B: 'use', C: 'using', D: 'used' }, ans: 'C', exp: 'Cấu trúc "avoid + V-ing" = tránh làm gì.' },
+      { id: 12, q: 'Seldom ______ to work in this crowded city.', options: { A: 'do people cycle', B: 'people cycle', C: 'people do cycle', D: 'cycle people' }, ans: 'A', exp: 'Đảo ngữ với trạng từ phủ định "Seldom" ở đầu câu: Seldom + trợ động từ + S + V.' },
+      { id: 13, q: 'It’s time the government ______ stronger action against air pollution.', options: { A: 'takes', B: 'will take', C: 'taking', D: 'took' }, ans: 'D', exp: 'Cấu trúc "It\'s time + S + V2/ed" (đã đến lúc ai đó phải làm gì).' },
+      { id: 14, q: 'Leaders hope the new agreement will ______ member countries to cooperate more closely.', options: { A: 'courage', B: 'encourage', C: 'encouragement', D: 'encouraging' }, ans: 'B', exp: 'Sau "will" cần động từ nguyên mẫu -> encourage (khuyến khích).' },
+      { id: 15, q: 'ASEAN has made a great ______ to peace and stability in Southeast Asia.', options: { A: 'contribute', B: 'contributive', C: 'contribution', D: 'contributor' }, ans: 'C', exp: 'Cụm "make a great contribution to" = có đóng góp lớn cho.' },
+      { id: 16, q: 'Global warming is a serious ______ to our planet.', options: { A: 'threaten', B: 'threat', C: 'threatening', D: 'threatened' }, ans: 'B', exp: 'Sau tính từ "serious" cần danh từ -> threat (mối đe dọa).' },
+      { id: 17, q: 'Smart cities can use energy more ______ than traditional cities.', options: { A: 'efficient', B: 'efficiency', C: 'efficiencies', D: 'efficiently' }, ans: 'D', exp: 'Bổ nghĩa cho động từ "use" cần trạng từ -> efficiently.' },
+      { id: 18, q: 'New roads and bridges will ______ the connection between the two cities.', options: { A: 'widen', B: 'wide', C: 'width', D: 'widely' }, ans: 'A', exp: 'Sau "will" cần động từ nguyên mẫu -> widen (mở rộng).' },
+      { id: 19, q: 'Rising sea levels are a major ______ for people living in coastal areas.', options: { A: 'benefit', B: 'support', C: 'concern', D: 'advice' }, ans: 'C', exp: '"major concern" = mối lo ngại lớn.' },
+      { id: 20, q: 'Solar energy is ______ because the sun will never run out.', options: { A: 'harmful', B: 'renewable', C: 'limited', D: 'expensive' }, ans: 'B', exp: 'Năng lượng mặt trời không bao giờ cạn kiệt nên là năng lượng tái tạo -> renewable.' },
+      { id: 21, q: 'Many countries are trying to ______ greenhouse gas emissions.', options: { A: 'cut in on', B: 'cut out of', C: 'cut off with', D: 'cut down on' }, ans: 'D', exp: '"cut down on" = cắt giảm.' },
+      { id: 22, q: 'Heavy rain can ______ serious flooding in low-lying areas.', options: { A: 'cause', B: 'make', C: 'let', D: 'allow' }, ans: 'A', exp: '"cause flooding" = gây ra lũ lụt.' },
+      { id: 23, q: 'The Earth’s temperature is ______ rising because of human activities.', options: { A: 'seldom', B: 'hardly', C: 'steadily', D: 'scarcely' }, ans: 'C', exp: '"steadily rising" = tăng đều đặn/liên tục.' },
+      { id: 24, q: 'The government will ______ the plan to build a new metro line next year.', options: { A: 'carry on', B: 'carry out', C: 'carry off', D: 'carry up' }, ans: 'B', exp: '"carry out a plan" = thực hiện/triển khai một kế hoạch.' },
+      { id: 25, q: 'We ______ to live in a green city with fresh air and plenty of trees.', options: { A: 'are wanting', B: 'were wanting', C: 'have been wanting', D: 'want' }, ans: 'D', exp: '"want" là động từ trạng thái, không chia tiếp diễn.' },
+      { id: 26, q: 'The mayor suggested ______ more trees along the streets.', options: { A: 'planting', B: 'plant', C: 'to plant', D: 'planted' }, ans: 'A', exp: 'Cấu trúc "suggest + V-ing" = đề nghị làm gì.' },
+      { id: 27, q: 'Never ______ such a clean and modern city as this one.', options: { A: 'I have seen', B: 'I saw', C: 'have I seen', D: 'did I seen' }, ans: 'C', exp: 'Đảo ngữ với "Never" ở đầu câu: Never + have/has + S + V3/ed.' },
+      { id: 28, q: 'It’s about time people ______ using plastic bags.', options: { A: 'stop', B: 'stopped', C: 'will stop', D: 'have stopped' }, ans: 'B', exp: 'Cấu trúc "It\'s about time + S + V2/ed".' },
+      { id: 29, q: 'Burning more fossil fuels will ______ global warming.', options: { A: 'worsen', B: 'worse', C: 'worst', D: 'worsening' }, ans: 'A', exp: 'Sau "will" cần động từ -> worsen (làm tồi tệ thêm).' },
+      { id: 30, q: 'ASEAN members have signed an ______ to protect the environment.', options: { A: 'agree', B: 'agreeable', C: 'agreeably', D: 'agreement' }, ans: 'D', exp: 'Sau "an" cần danh từ -> agreement (thỏa thuận/hiệp định).' },
+      { id: 31, q: 'Cities of the future will use renewable energy to reduce _____ and protect the environment.', options: { A: 'pollute', B: 'pollution', C: 'polluted', D: 'polluting' }, ans: 'B', exp: 'Sau động từ "reduce" cần danh từ làm tân ngữ -> pollution (ô nhiễm).' },
+      { id: 32, q: 'The relationship between Viet Nam and ASEAN has been developing _____ over the past decades.', options: { A: 'strong', B: 'strength', C: 'strongly', D: 'strengthen' }, ans: 'C', exp: 'Bổ nghĩa cho động từ "developing" cần trạng từ -> strongly.' },
+      { id: 33, q: 'Scientists warn that rising temperatures will _____ many species of animals.', options: { A: 'endanger', B: 'danger', C: 'dangerous', D: 'dangerously' }, ans: 'A', exp: 'Sau "will" cần động từ -> endanger (gây nguy hiểm cho).' },
+      { id: 34, q: 'A modern public transport _____ can help reduce traffic jams in big cities.', options: { A: 'habit', B: 'harvest', C: 'approach', D: 'network' }, ans: 'D', exp: '"public transport network" = mạng lưới giao thông công cộng.' },
+      { id: 35, q: 'Living in a smart city is very _____ because residents can access many services online.', options: { A: 'convenient', B: 'suspicious', C: 'reluctant', D: 'furious' }, ans: 'A', exp: '"convenient" = tiện lợi.' },
+      { id: 36, q: 'The students decided to _____ a campaign to save energy at school.', options: { A: 'set in', B: 'set back', C: 'set up', D: 'set aside' }, ans: 'C', exp: '"set up a campaign" = phát động/tổ chức một chiến dịch.' },
+      { id: 37, q: 'Look at Mai! She _____ the soup to check if it needs more salt.', options: { A: 'tastes', B: 'tasted', C: 'has tasted', D: 'is tasting' }, ans: 'D', exp: 'Ở đây "taste" mang nghĩa hành động "nếm thử", có dấu hiệu "Look at Mai!" -> chia hiện tại tiếp diễn (is tasting).' },
+      { id: 38, q: 'Mai suggested _____ a volunteer group to clean the beach.', options: { A: 'to join', B: 'joining', C: 'join', D: 'joined' }, ans: 'B', exp: '"suggest + V-ing".' },
+      { id: 39, q: 'Seldom _____ to the countryside because he works from early morning until late at night.', options: { A: 'does he go', B: 'he goes', C: 'he does go', D: 'goes he' }, ans: 'A', exp: 'Đảo ngữ với "Seldom".' },
+      { id: 40, q: "It's time we _____ saving energy at home.", options: { A: 'start', B: 'to start', C: 'started', D: 'starting' }, ans: 'C', exp: '"It\'s time + S + V2/ed".' },
+      { id: 41, q: "Vietnam's ______ in ASEAN has created many opportunities for trade and education.", options: { A: 'participate', B: 'participant', C: 'participating', D: 'participation' }, ans: 'D', exp: 'Sau sở hữu cách "Vietnam\'s" cần danh từ -> participation (sự tham gia).' },
+      { id: 42, q: 'Residents can move around a smart city ______ by using driverless cars and electric buses.', options: { A: 'easily', B: 'easy', C: 'ease', D: 'easier' }, ans: 'A', exp: 'Bổ nghĩa cho động từ "move around" cần trạng từ -> easily.' },
+      { id: 43, q: 'Reducing the use of coal will help ______ the effects of global warming.', options: { A: 'less', B: 'lessen', C: 'lesser', D: 'lessening' }, ans: 'B', exp: '"help + V (bare-inf)" -> lessen (làm giảm bớt).' },
+      { id: 44, q: 'Heavy rain has caused serious ______ to crops in many provinces.', options: { A: 'injury', B: 'pain', C: 'damage', D: 'danger' }, ans: 'C', exp: '"cause serious damage to" = gây thiệt hại nghiêm trọng cho.' },
+      { id: 45, q: 'The teacher spoke ______ about the importance of recycling.', options: { A: 'strongly', B: 'heavily', C: 'hardly', D: 'highly' }, ans: 'A', exp: '"speak strongly" = phát biểu mạnh mẽ/nhấn mạnh.' },
+      { id: 46, q: 'Scientists are trying to ______ new ways of using solar energy.', options: { A: 'put up with', B: 'keep up with', C: 'look up to', D: 'come up with' }, ans: 'D', exp: '"come up with" = nghĩ ra, đề xuất (ý tưởng/cách thức mới).' },
+      { id: 47, q: 'I ______ this new smart watch because it can monitor my heart rate.', options: { A: 'am liking', B: 'like', C: 'am liked', D: 'have liking' }, ans: 'B', exp: '"like" là động từ trạng thái, không chia tiếp diễn.' },
+      { id: 48, q: 'Many cities are considering ______ private cars from the city centre.', options: { A: 'ban', B: 'to ban', C: 'banning', D: 'banned' }, ans: 'C', exp: '"consider + V-ing" = cân nhắc làm gì.' },
+      { id: 49, q: 'Rarely ______ a city change as quickly as this one.', options: { A: 'I have seen', B: 'have I seen', C: 'I saw', D: 'had I seeing' }, ans: 'B', exp: 'Đảo ngữ với "Rarely": Rarely + have/has + S + V3/ed.' },
+      { id: 50, q: "It's time we ______ more trees to make our city greener.", options: { A: 'planted', B: 'plant', C: 'will plant', D: 'planting' }, ans: 'A', exp: '"It\'s time + S + V2/ed".' },
+      { id: 51, q: 'Regional cooperation and youth exchanges help strengthen ______ ties among ASEAN member states.', options: { A: 'culture', B: 'cultural', C: 'culturally', D: 'cultivate' }, ans: 'B', exp: 'Trước danh từ "ties" cần tính từ -> cultural (thuộc về văn hóa).' },
+      { id: 52, q: 'Vietnam actively promotes _____ development by expanding clean energy and sustainable urban planning.', options: { A: 'sustain', B: 'sustainably', C: 'sustainability', D: 'sustainable' }, ans: 'D', exp: 'Cụm "sustainable development" = phát triển bền vững.' },
+      { id: 53, q: 'Member nations often ___ joint workshops to share experience on climate adaptation and green technology.', options: { A: 'host', B: 'prohibit', C: 'hesitate', D: 'complain' }, ans: 'A', exp: '"host workshops" = đăng cai/tổ chức các buổi hội thảo.' },
+      { id: 54, q: 'ASEAN youth camps encourage intercultural ________ and mutual respect across the region.', options: { A: 'exchangeable', B: 'exchange', C: 'exchanged', D: 'exchanging' }, ans: 'B', exp: '"intercultural exchange" = giao lưu liên văn hóa.' },
+      { id: 55, q: 'Heavy traffic congestion during ____ hour increases fuel consumption and carbon emissions in big cities.', options: { A: 'rush', B: 'peak', C: 'tide', D: 'flood' }, ans: 'A', exp: '"rush hour" = giờ cao điểm.' },
+      { id: 56, q: 'This eco-friendly transport plan ________ very promising for reducing pollution in major urban areas.', options: { A: 'is sounding', B: 'has sounded', C: 'sounds', D: 'sounded' }, ans: 'C', exp: '"sound" là động từ nối (linking verb), chia hiện tại đơn -> sounds.' },
+      { id: 57, q: '________ in ASEAN environmental initiatives gives students practical leadership experience.', options: { A: 'Participate', B: 'Participated', C: 'Having participated', D: 'Participating' }, ans: 'D', exp: 'Danh động từ (Gerund - V-ing) làm chủ ngữ -> Participating.' },
+      { id: 58, q: 'Not until member countries adopted stronger green policies ________ faster progress in cutting emissions.', options: { A: 'they saw', B: 'they did see', C: 'did they see', D: 'saw they' }, ans: 'C', exp: 'Đảo ngữ với "Not until": Not until + mệnh đề + trợ động từ + S + V.' },
+      { id: 59, q: 'It’s high time ASEAN cities ________ more pedestrian zones and low-emission public transit.', options: { A: 'expand', B: 'have expanded', C: 'are expanding', D: 'expanded' }, ans: 'D', exp: '"It\'s high time + S + V2/ed".' },
+      { id: 60, q: 'Young delegates should avoid ________ single-use plastic bottles during regional conferences.', options: { A: 'use', B: 'to use', C: 'using', D: 'used' }, ans: 'C', exp: '"avoid + V-ing".' },
+      { id: 61, q: 'Closer economic cooperation and cultural exchanges help strengthen _______ across ASEAN member states.', options: { A: 'solidarity', B: 'solidarize', C: 'solidaristic', D: 'solidaristically' }, ans: 'A', exp: 'Sau động từ "strengthen" cần danh từ -> solidarity (tình đoàn kết).' },
+      { id: 62, q: 'Rising global temperatures and melting polar ice caps pose serious threats to ________ ecosystems.', options: { A: 'coast', B: 'coastally', C: 'coastline', D: 'coastal' }, ans: 'D', exp: 'Trước danh từ "ecosystems" cần tính từ -> coastal (ven biển).' },
+      { id: 63, q: 'Vietnam has actively _____ in regional youth workshops on sustainable development and green innovation.', options: { A: 'prevented', B: 'participated', C: 'suspected', D: 'complained' }, ans: 'B', exp: '"participate in" = tham gia vào.' },
+      { id: 64, q: 'Smart traffic lights and ______ buses help reduce congestion and cut carbon emissions in big cities.', options: { A: 'driverlessly', B: 'driverlessness', C: 'driverless', D: 'drive' }, ans: 'C', exp: 'Trước danh từ "buses" cần tính từ -> driverless (không người lái).' },
+      { id: 65, q: 'Reforestation projects play a key role in absorbing carbon dioxide and restoring ________ habitats.', options: { A: 'forest', B: 'forestry', C: 'forestall', D: 'forested' }, ans: 'D', exp: '"forested habitats" = môi trường sống có rừng/rừng che phủ.' },
+      { id: 66, q: 'This renewable energy plan ________ very promising for lowering electricity costs in rural areas.', options: { A: 'is sounding', B: 'sounds', C: 'has sounded', D: 'sounded' }, ans: 'B', exp: 'Linking verb "sounds".' },
+      { id: 67, q: '____ in regional cultural festivals allows young people to understand neighboring traditions better.', options: { A: 'Join', B: 'Joined', C: 'Having joined', D: 'Joining' }, ans: 'D', exp: 'Danh động từ (V-ing) làm chủ ngữ -> Joining.' },
+      { id: 68, q: 'Not until the regional climate agreement was signed _____ set clearer targets for cutting emissions.', options: { A: 'countries did', B: 'countries had', C: 'did countries', D: 'had countries' }, ans: 'C', exp: 'Đảo ngữ với "Not until": did countries.' },
+      { id: 69, q: 'It’s high time urban planners ________ more pedestrian zones and bike lanes in crowded districts.', options: { A: 'create', B: 'have created', C: 'created', D: 'are creating' }, ans: 'C', exp: '"It\'s high time + S + V2/ed".' },
+      { id: 70, q: 'Member countries should avoid ______ high-emission industries without strict environmental controls.', options: { A: 'expand', B: 'to expand', C: 'expanded', D: 'expanding' }, ans: 'D', exp: '"avoid + V-ing".' },
+    ];
+
+    const REWRITE_DATA = [
+      { id: 71, q: 'The man who is sitting by the window is reading a book which was written by a famous author.', hint: 'Rút gọn mệnh đề quan hệ (V-ing / V3-ed)', ans: 'The man sitting by the window is reading a book written by a famous author.' },
+      { id: 72, q: 'Nam said he was sorry that he had forgotten my birthday.', hint: 'apologised for + V-ing', ans: 'Nam apologised for forgetting my birthday.' },
+      { id: 73, q: 'The students stood up as soon as the teacher entered the room.', hint: 'Hardly had + S + V3/ed when + S + V2/ed', ans: 'Hardly had the teacher entered the room when the students stood up.' },
+      { id: 74, q: "However hard he tried, he couldn't solve the problem.", hint: 'No matter how + adj/adv + S + V', ans: "No matter how hard he tried, he couldn't solve the problem." },
+      { id: 75, q: "I'd prefer you to speak more slowly.", hint: "I'd rather + S + V2/ed", ans: "I'd rather you spoke more slowly." },
+      { id: 76, q: 'The students who are waiting at the gate are carrying bags which were made from recycled paper.', hint: 'Rút gọn mệnh đề quan hệ (V-ing / V3-ed)', ans: 'The students waiting at the gate are carrying bags made from recycled paper.' },
+      { id: 77, q: 'It takes me an hour to travel to school by bus.', hint: 'I spend + thời gian + V-ing', ans: 'I spend an hour travelling to school by bus.' },
+      { id: 78, q: 'As soon as we arrived at the station, the train left.', hint: 'Hardly had + S + V3/ed when...', ans: 'Hardly had we arrived at the station when the train left.' },
+      { id: 79, q: "However hard I try, I can't understand this exercise.", hint: 'No matter how...', ans: "No matter how hard I try, I can't understand this exercise." },
+      { id: 80, q: 'I want you to turn off the music.', hint: "I'd rather + S + V2/ed", ans: "I'd rather you turned off the music." },
+      { id: 81, q: 'Because the students had prepared thoroughly for the ASEAN debate, they presented their arguments confidently.', hint: 'Rút gọn dùng Having + V3/ed', ans: 'Having prepared thoroughly for the ASEAN debate, the students presented their arguments confidently.' },
+      { id: 82, q: 'Many commuters find it hard to switch from private motorbikes to electric buses during rush hour.', hint: 'have difficulty + V-ing', ans: 'Many commuters have difficulty switching from private motorbikes to electric buses during rush hour.' },
+      { id: 83, q: 'As soon as the city launched the green bus route, daily car traffic along the avenue dropped.', hint: 'Hardly had + S + V3/ed when...', ans: 'Hardly had the city launched the green bus route when daily car traffic along the avenue dropped.' },
+      { id: 84, q: 'Delegates must not share confidential conference documents online under any circumstances.', hint: 'Đảo ngữ với Under no circumstances', ans: 'Under no circumstances must delegates share confidential conference documents online.' },
+      { id: 85, q: 'Minh prefers his sister to take the metro rather than drive a car to the city center.', hint: 'would rather + S + V2/ed rather than + V2/ed', ans: 'Minh would rather his sister took the metro rather than drove a car to the city center.' },
+      { id: 86, q: 'Because the delegates had prepared thoroughly for the ASEAN climate forum, they presented their ideas clearly.', hint: 'Having + V3/ed', ans: 'Having prepared thoroughly for the ASEAN climate forum, the delegates presented their ideas clearly.' },
+      { id: 87, q: 'Many commuters find it difficult to get used to new smart-card gates at metro stations.', hint: 'have difficulty + V-ing', ans: 'Many commuters have difficulty getting used to new smart-card gates at metro stations.' },
+      { id: 88, q: 'As soon as the ASEAN youth workshop ended, participants began planting trees around the schoolyard.', hint: 'Hardly had + S + V3/ed when...', ans: 'Hardly had the ASEAN youth workshop ended when participants began planting trees around the schoolyard.' },
+      { id: 89, q: 'Visitors must not leave trash on the beach or in the nature reserve under any circumstances.', hint: 'Under no circumstances', ans: 'Under no circumstances must visitors leave trash on the beach or in the nature reserve.' },
+      { id: 90, q: 'Tuan prefers his sister to take the electric bus rather than ride a motorbike during rush hour.', hint: 'would rather + S + V2/ed rather than + V2/ed', ans: 'Tuan would rather his sister took the electric bus rather than rode a motorbike during rush hour.' },
+    ];
+
+    const STORAGE_KEY = 'english_quiz_90_state_v1';
+
+    // Application State
+    let state = {
+      activeTab: 'mcq', // 'mcq' | 'rewrite' | 'summary'
+      mcqFilter: 'all', // 'all' | '1-15' | '16-30' | '31-45' | '46-60' | '61-70' | 'wrong'
+      mcqAnswers: {},   // { [id]: 'A' | 'B' | 'C' | 'D' }
+      rewriteAnswers: {}, // { [id]: { text: string, checked: boolean, isCorrect: boolean, showHint: boolean, showAns: boolean } }
+      mcqOrder: MCQ_DATA.map((q) => q.id),
+      rewriteOrder: REWRITE_DATA.map((q) => q.id),
+      elapsedSeconds: 0,
+    };
+
+    let timerInterval = null;
+
+    // Load saved state safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            mcqAnswers: parsed.mcqAnswers || {},
+            rewriteAnswers: parsed.rewriteAnswers || {},
+            mcqOrder:
+              Array.isArray(parsed.mcqOrder) && parsed.mcqOrder.length === MCQ_DATA.length
+                ? parsed.mcqOrder
+                : MCQ_DATA.map((q) => q.id),
+            rewriteOrder:
+              Array.isArray(parsed.rewriteOrder) && parsed.rewriteOrder.length === REWRITE_DATA.length
+                ? parsed.rewriteOrder
+                : REWRITE_DATA.map((q) => q.id),
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load state from localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state to localStorage:', e);
+      }
+    }
+
+    // Format seconds to MM:SS or HH:MM:SS
+    function formatTime(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        state.elapsedSeconds += 1;
+        document.getElementById('timer-display').textContent = formatTime(state.elapsedSeconds);
+        const sumTimeEl = document.getElementById('sum-time');
+        if (sumTimeEl) sumTimeEl.textContent = formatTime(state.elapsedSeconds);
+        if (state.elapsedSeconds % 5 === 0) saveState();
+      }, 1000);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Normalize sentence for flexible grading
+    function normalizeSentence(str) {
+      return (str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[.!?]+$/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Calculate stats
+    function computeStats() {
+      let correct = 0;
+      let wrong = 0;
+      let answered = 0;
+      let wrongMcqIds = [];
+
+      MCQ_DATA.forEach((item) => {
+        const chosen = state.mcqAnswers[item.id];
+        if (chosen) {
+          answered++;
+          if (chosen === item.ans) {
+            correct++;
+          } else {
+            wrong++;
+            wrongMcqIds.push(item.id);
+          }
+        }
+      });
+
+      let wrongRewriteIds = [];
+      REWRITE_DATA.forEach((item) => {
+        const entry = state.rewriteAnswers[item.id];
+        if (entry && entry.checked) {
+          answered++;
+          if (entry.isCorrect) {
+            correct++;
+          } else {
+            wrong++;
+            wrongRewriteIds.push(item.id);
+          }
+        }
+      });
+
+      const total = MCQ_DATA.length + REWRITE_DATA.length;
+      const pct = Math.round((answered / total) * 100);
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      return { correct, wrong, answered, total, pct, accuracy, wrongMcqIds, wrongRewriteIds };
+    }
+
+    function updateHeaderStats() {
+      const s = computeStats();
+      document.getElementById('stat-correct').textContent = s.correct;
+      document.getElementById('stat-wrong').textContent = s.wrong;
+      document.getElementById('stat-score').textContent = `${s.correct}/${s.total}`;
+      document.getElementById('progress-text').textContent = `${s.pct}% (${s.answered}/${s.total} câu)`;
+      document.getElementById('progress-bar').style.width = `${s.pct}%`;
+      document.getElementById('timer-display').textContent = formatTime(state.elapsedSeconds);
+    }
+
+    // Switch Tabs
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+
+      ['mcq', 'rewrite', 'summary'].forEach((t) => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          btn.className =
+            'tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-sky-700 shadow-sm';
+        } else {
+          sec.classList.add('hidden');
+          btn.className =
+            'tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+        }
+      });
+
+      if (tab === 'mcq') renderMCQ();
+      if (tab === 'rewrite') renderRewrite();
+      if (tab === 'summary') renderSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render MCQ Group Filters
+    const MCQ_GROUPS = [
+      { key: 'all', label: 'Tất cả (70 câu)' },
+      { key: '1-15', label: 'Câu 1–15' },
+      { key: '16-30', label: 'Câu 16–30' },
+      { key: '31-45', label: 'Câu 31–45' },
+      { key: '46-60', label: 'Câu 46–60' },
+      { key: '61-70', label: 'Câu 61–70' },
+      { key: 'wrong', label: 'Luyện lại câu sai' },
+    ];
+
+    function setMcqFilter(key) {
+      state.mcqFilter = key;
+      saveState();
+      renderMCQ();
+    }
+
+    function getFilteredMcqItems() {
+      const mapById = Object.fromEntries(MCQ_DATA.map((item) => [item.id, item]));
+      const ordered = state.mcqOrder.map((id) => mapById[id]);
+
+      if (state.mcqFilter === 'all') return ordered;
+      if (state.mcqFilter === 'wrong') {
+        return ordered.filter(
+          (item) => state.mcqAnswers[item.id] && state.mcqAnswers[item.id] !== item.ans
+        );
+      }
+      const [start, end] = state.mcqFilter.split('-').map(Number);
+      return ordered.filter((item) => item.id >= start && item.id <= end);
+    }
+
+    function renderMCQ() {
+      const stats = computeStats();
+      const groupContainer = document.getElementById('mcq-group-buttons');
+      groupContainer.innerHTML = MCQ_GROUPS.map((g) => {
+        const isActive = state.mcqFilter === g.key;
+        const extraBadge =
+          g.key === 'wrong'
+            ? `<span class="ml-1.5 px-1.5 py-0.5 text-[10px] rounded-full ${
+                isActive ? 'bg-white/25 text-white' : 'bg-rose-100 text-rose-700'
+              }">${stats.wrongMcqIds.length}</span>`
+            : '';
+        return `
+          <button
+            onclick="setMcqFilter('${g.key}')"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all border ${
+              isActive
+                ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                : g.key === 'wrong'
+                ? 'bg-rose-50/70 text-rose-700 border-rose-200 hover:bg-rose-100'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50 hover:border-sky-300'
+            }"
+          >${g.label}${extraBadge}</button>
+        `;
+      }).join('');
+
+      const items = getFilteredMcqItems();
+      document.getElementById('mcq-filter-count').textContent = `Đang hiển thị ${items.length} câu`;
+
+      const list = document.getElementById('mcq-list');
+      if (items.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">Không có câu trắc nghiệm sai nào!</h3>
+            <p class="text-sm text-slate-500 mt-1">Bạn đang làm rất tốt. Hãy chuyển sang nhóm khác để tiếp tục ôn tập.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = items
+        .map((item) => {
+          const chosen = state.mcqAnswers[item.id];
+          const isAnswered = Boolean(chosen);
+          const isCorrect = chosen === item.ans;
+
+          const optionsHtml = ['A', 'B', 'C', 'D']
+            .map((key) => {
+              let btnStyle =
+                'bg-slate-50 border-slate-200 text-slate-800 hover:bg-sky-50 hover:border-sky-300';
+              let badgeStyle = 'bg-white text-slate-600 border-slate-300';
+
+              if (isAnswered) {
+                if (key === item.ans) {
+                  btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                  badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+                } else if (key === chosen && !isCorrect) {
+                  btnStyle = 'bg-rose-50 border-rose-500 text-rose-900';
+                  badgeStyle = 'bg-rose-600 text-white border-rose-600';
+                } else {
+                  btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                  badgeStyle = 'bg-slate-100 text-slate-400 border-slate-200';
+                }
+              }
+
+              return `
+                <button
+                  onclick="selectMcqOption(${item.id}, '${key}')"
+                  class="option-btn w-full text-left flex items-center gap-3 p-3.5 rounded-xl border-2 ${btnStyle}"
+                >
+                  <span class="w-8 h-8 rounded-lg border flex items-center justify-center text-sm font-bold shrink-0 ${badgeStyle}">
+                    ${key}
+                  </span>
+                  <span class="text-sm sm:text-base leading-snug">${escapeHtml(item.options[key])}</span>
+                </button>
+              `;
+            })
+            .join('');
+
+          const expHtml = isAnswered
+            ? `
+              <div class="mt-4 p-3.5 rounded-xl border fade-in ${
+                isCorrect
+                  ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
+                  : 'bg-amber-50/80 border-amber-200 text-amber-950'
+              }">
+                <div class="flex items-start gap-2">
+                  <span class="font-bold text-sm shrink-0">${
+                    isCorrect ? '✓ Chính xác!' : `✗ Chưa đúng (Đáp án: ${item.ans})`
+                  }</span>
+                </div>
+                <p class="text-sm mt-1 leading-relaxed">
+                  <strong>Giải thích:</strong> ${escapeHtml(item.exp)}
+                </p>
+              </div>
+            `
+            : '';
+
+          return `
+            <article id="mcq-card-${item.id}" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-start gap-3">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-700 shrink-0 mt-0.5">
+                    Câu ${item.id}
+                  </span>
+                  <h3 class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                    ${escapeHtml(item.q)}
+                  </h3>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                ${optionsHtml}
+              </div>
+              ${expHtml}
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function selectMcqOption(id, key) {
+      // Allow changing answer in 'wrong' filter so student can retry!
+      if (state.mcqAnswers[id] && state.mcqFilter !== 'wrong') return;
+
+      state.mcqAnswers[id] = key;
+      saveState();
+      updateHeaderStats();
+      renderMCQ();
+    }
+
+    // Render Rewrite Section
+    function renderRewrite() {
+      const mapById = Object.fromEntries(REWRITE_DATA.map((item) => [item.id, item]));
+      const ordered = state.rewriteOrder.map((id) => mapById[id]);
+
+      const list = document.getElementById('rewrite-list');
+      list.innerHTML = ordered
+        .map((item) => {
+          const entry = state.rewriteAnswers[item.id] || {
+            text: '',
+            checked: false,
+            isCorrect: false,
+            showHint: false,
+            showAns: false,
+          };
+
+          const borderClass = entry.checked
+            ? entry.isCorrect
+              ? 'border-emerald-400 bg-emerald-50/30'
+              : 'border-rose-400 bg-rose-50/30'
+            : 'border-slate-200 bg-white';
+
+          return `
+            <article class="rounded-2xl p-4 sm:p-6 border-2 shadow-sm transition-colors ${borderClass}">
+              <div class="flex items-start gap-3 mb-3">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-700 shrink-0 mt-0.5">
+                  Câu ${item.id}
+                </span>
+                <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                  ${escapeHtml(item.q)}
+                </p>
+              </div>
+
+              <div class="mt-3">
+                <input
+                  id="rewrite-input-${item.id}"
+                  type="text"
+                  value="${escapeHtml(entry.text)}"
+                  oninput="onRewriteInput(${item.id}, this.value)"
+                  onkeydown="if(event.key==='Enter') checkRewrite(${item.id})"
+                  placeholder="Gõ câu viết lại của bạn tại đây..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all"
+                />
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <button
+                  onclick="checkRewrite(${item.id})"
+                  class="px-4 py-2 rounded-xl text-sm font-semibold bg-sky-600 text-white hover:bg-sky-700 transition-colors shadow-sm"
+                >
+                  Kiểm tra
+                </button>
+                <button
+                  onclick="toggleRewriteHint(${item.id})"
+                  class="px-3.5 py-2 rounded-xl text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors"
+                >
+                  ${entry.showHint ? 'Ẩn gợi ý' : 'Gợi ý (Hint)'}
+                </button>
+                <button
+                  onclick="toggleRewriteAns(${item.id})"
+                  class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors"
+                >
+                  ${entry.showAns ? 'Ẩn đáp án mẫu' : 'Xem đáp án mẫu'}
+                </button>
+              </div>
+
+              ${
+                entry.showHint
+                  ? `
+                <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm fade-in">
+                  <strong>💡 Gợi ý cấu trúc:</strong> ${escapeHtml(item.hint)}
+                </div>
+              `
+                  : ''
+              }
+
+              ${
+                entry.checked
+                  ? `
+                <div class="mt-3 p-3 rounded-xl border text-sm fade-in ${
+                  entry.isCorrect
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : 'bg-rose-50 border-rose-200 text-rose-900'
+                }">
+                  ${
+                    entry.isCorrect
+                      ? '<strong>✓ Chính xác!</strong> Câu trả lời của bạn trùng khớp với đáp án chuẩn.'
+                      : '<strong>✗ Chưa khớp hoàn toàn.</strong> Bạn hãy kiểm tra lại từ vựng, thì động từ hoặc nhấn "Xem đáp án mẫu" để so sánh nhé.'
+                  }
+                </div>
+              `
+                  : ''
+              }
+
+              ${
+                entry.showAns
+                  ? `
+                <div class="mt-3 p-3 rounded-xl bg-teal-50 border border-teal-200 text-teal-950 text-sm fade-in">
+                  <strong>Đáp án mẫu:</strong> ${escapeHtml(item.ans)}
+                </div>
+              `
+                  : ''
+              }
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function ensureRewriteEntry(id) {
+      if (!state.rewriteAnswers[id]) {
+        state.rewriteAnswers[id] = {
+          text: '',
+          checked: false,
+          isCorrect: false,
+          showHint: false,
+          showAns: false,
+        };
+      }
+      return state.rewriteAnswers[id];
+    }
+
+    function onRewriteInput(id, val) {
+      const entry = ensureRewriteEntry(id);
+      entry.text = val;
+      saveState();
+    }
+
+    function checkRewrite(id) {
+      const item = REWRITE_DATA.find((q) => q.id === id);
+      const entry = ensureRewriteEntry(id);
+      const inputEl = document.getElementById(`rewrite-input-${id}`);
+      if (inputEl) entry.text = inputEl.value;
+
+      if (!entry.text.trim()) {
+        showToast('Bạn hãy nhập câu trả lời trước khi kiểm tra!');
+        return;
+      }
+
+      entry.checked = true;
+      entry.isCorrect = normalizeSentence(entry.text) === normalizeSentence(item.ans);
+      saveState();
+      updateHeaderStats();
+      renderRewrite();
+    }
+
+    function toggleRewriteHint(id) {
+      const entry = ensureRewriteEntry(id);
+      entry.showHint = !entry.showHint;
+      saveState();
+      renderRewrite();
+    }
+
+    function toggleRewriteAns(id) {
+      const entry = ensureRewriteEntry(id);
+      entry.showAns = !entry.showAns;
+      saveState();
+      renderRewrite();
+    }
+
+    // Render Summary Section
+    function renderSummary() {
+      const s = computeStats();
+      document.getElementById('sum-completion').textContent = `${s.pct}%`;
+      document.getElementById('sum-completion-sub').textContent = `${s.answered} / ${s.total} câu`;
+      document.getElementById('sum-correct').textContent = s.correct;
+      document.getElementById('sum-accuracy').textContent = `Tỷ lệ đúng: ${s.accuracy}%`;
+      document.getElementById('sum-wrong').textContent = s.wrong;
+      document.getElementById('sum-time').textContent = formatTime(state.elapsedSeconds);
+
+      const retryBtn = document.getElementById('btn-retry-wrong-mcq');
+      retryBtn.disabled = s.wrongMcqIds.length === 0;
+
+      const list = document.getElementById('wrong-review-list');
+      if (s.wrong === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-slate-500">
+            <p class="text-base font-semibold text-slate-700">Chưa có câu làm sai nào 🎉</p>
+            <p class="text-sm mt-1">Tiếp tục hoàn thành đầy đủ 90 câu để xem thống kê chi tiết tại đây.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const wrongMcqHtml = s.wrongMcqIds
+        .map((id) => {
+          const item = MCQ_DATA.find((q) => q.id === id);
+          const chosen = state.mcqAnswers[id];
+          return `
+            <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200/80">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">Trắc nghiệm - Câu ${item.id}</span>
+                <span class="text-xs font-semibold text-rose-700">Bạn chọn: ${chosen} | Đáp án đúng: ${item.ans}</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-900 mt-2">${escapeHtml(item.q)}</p>
+              <p class="text-xs text-slate-700 mt-1"><strong>Đáp án đúng:</strong> ${item.ans}. ${escapeHtml(item.options[item.ans])}</p>
+              <p class="text-xs text-slate-600 mt-1"><strong>Giải thích:</strong> ${escapeHtml(item.exp)}</p>
+            </div>
+          `;
+        })
+        .join('');
+
+      const wrongRewriteHtml = s.wrongRewriteIds
+        .map((id) => {
+          const item = REWRITE_DATA.find((q) => q.id === id);
+          const entry = state.rewriteAnswers[id];
+          return `
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Tự luận - Câu ${item.id}</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-900 mt-2">${escapeHtml(item.q)}</p>
+              <p class="text-xs text-rose-700 mt-1"><strong>Bạn viết:</strong> ${escapeHtml(entry.text)}</p>
+              <p class="text-xs text-emerald-800 mt-1"><strong>Đáp án mẫu:</strong> ${escapeHtml(item.ans)}</p>
+            </div>
+          `;
+        })
+        .join('');
+
+      list.innerHTML = wrongMcqHtml + wrongRewriteHtml;
+    }
+
+    function retryWrongMCQ() {
+      state.mcqFilter = 'wrong';
+      switchTab('mcq');
+      showToast('Chế độ luyện lại câu sai: bạn có thể chọn lại đáp án!');
+    }
+
+    // Fisher-Yates shuffle
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function shuffleCurrentQuestions() {
+      if (state.activeTab === 'rewrite') {
+        state.rewriteOrder = shuffleArray(state.rewriteOrder);
+        renderRewrite();
+        showToast('Đã trộn thứ tự 20 câu tự luận!');
+      } else {
+        state.mcqOrder = shuffleArray(state.mcqOrder);
+        if (state.activeTab !== 'mcq') switchTab('mcq');
+        else renderMCQ();
+        showToast('Đã trộn thứ tự câu hỏi trắc nghiệm!');
+      }
+      saveState();
+    }
+
+    // Reset Modal
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      state = {
+        activeTab: 'mcq',
+        mcqFilter: 'all',
+        mcqAnswers: {},
+        rewriteAnswers: {},
+        mcqOrder: MCQ_DATA.map((q) => q.id),
+        rewriteOrder: REWRITE_DATA.map((q) => q.id),
+        elapsedSeconds: 0,
+      };
+      saveState();
+      closeResetModal();
+      updateHeaderStats();
+      switchTab('mcq');
+      showToast('Đã đặt lại toàn bộ bài tập!');
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderStats();
+      switchTab(state.activeTab || 'mcq');
+      startTimer();
+    });
+  </script>
+</body>
+</html>
